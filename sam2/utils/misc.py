@@ -184,8 +184,9 @@ def load_video_frames(
     """
     is_bytes = isinstance(video_path, bytes)
     is_str = isinstance(video_path, str)
-    is_mp4_path = is_str and os.path.splitext(video_path)[-1] in [".mp4", ".MP4"]
-    if is_bytes or is_mp4_path:
+    _VIDEO_EXTENSIONS = {".mp4", ".MP4", ".mov", ".MOV", ".avi", ".AVI", ".mkv", ".MKV", ".webm", ".WEBM"}
+    is_video_path = is_str and os.path.splitext(video_path)[-1] in _VIDEO_EXTENSIONS
+    if is_bytes or is_video_path:
         return load_video_frames_from_video_file(
             video_path=video_path,
             image_size=image_size,
@@ -206,7 +207,8 @@ def load_video_frames(
         )
     else:
         raise NotImplementedError(
-            "Only MP4 video and JPEG folder are supported at this moment"
+            "Only video files (.mp4, .mov, .avi, .mkv, .webm) and JPEG folders "
+            "are supported at this moment"
         )
 
 
